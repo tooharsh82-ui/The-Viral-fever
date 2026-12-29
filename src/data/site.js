@@ -1,0 +1,48 @@
+export const SITE = {
+  name: 'Rahul Singh Zigra',
+  shortName: 'Rahul',
+  role: 'Reel Creator & Influencer',
+  roleDescription: 'Social media content creation and business promotion',
+  tagline: 'Your business growth is our mission',
+  secondaryTagline: 'Inspiring one post at a time',
+  availabilityLabel: 'Available for Promotions',
+  availabilityCardLabel: 'Available for business promotions',
+  phoneDisplay: '+91 94722 38981',
+  phoneHref: 'tel:+919472238981',
+  whatsappNumber: '919472238981',
+  whatsappBaseUrl: 'https://wa.me/919472238981',
+  instagram: {
+    handle: '@the_viral_fever999',
+    url: 'https://www.instagram.com/the_viral_fever999/',
+    followers: '75.5K',
+    posts: '1,233',
+  },
+  youtube: {
+    handle: '@rrfilms4078',
+    url: 'https://youtube.com/@rrfilms4078',
+  },
+  facebook: {
+    profileLabel: 'Facebook Profile',
+    pageLabel: 'Facebook Page',
+    note: 'Available for promotions',
+  },
+  statsCard: {
+    badge: 'REEL CREATOR',
+    heading: 'Helping Businesses Grow Through Reels',
+    rows: [
+      { label: 'Instagram Followers', value: '75.5K', lineScale: '100%' },
+      { label: 'Instagram Posts', value: '1,233', lineScale: '100%' },
+      { label: 'Promotion Platforms', value: '4', lineScale: '100%' },
+    ],
+  },
+  navLinks: [
+    { label: 'Home', href: '#home' },
+    { label: 'About', href: '#about' },
+    { label: 'Reels', href: '#reels' },
+    { label: 'Services', href: '#services' },
+    { label: 'Pricing', href: '#pricing' },
+    { label: 'Process', href: '#process' },
+    { label: 'Book', href: '#book' },
+    { label: 'Contact', href: '#contact' },
+  ],
+};

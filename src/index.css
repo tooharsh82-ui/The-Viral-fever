@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-blue: #0a7cff;
+  --color-brand-royal: #1d4ed8;
+  --color-brand-navy: #12131c;
+  --color-brand-light: #dbeafe;
+  --color-brand-surface: #f4f8ff;
+  --color-brand-body: #334155;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #1fb858;
+
+  --font-heading: "Poppins", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --shadow-soft-blue: 0 18px 45px -16px rgba(10, 124, 255, 0.18);
+  --shadow-stats: 0 28px 60px -18px rgba(29, 78, 216, 0.38);
+  --shadow-card: 0 10px 30px -14px rgba(18, 19, 28, 0.1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    color: var(--color-brand-body);
+    background-color: #ffffff;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    color: var(--color-brand-navy);
+    text-wrap: balance;
+  }
+
+  /* Prevent mobile zoom on input focus while enforcing readable form controls */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  /* Visible accessible focus ring */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-blue);
+    outline-offset: 2px;
+  }
+}
+
+/* Soft dot-grid pattern matching the portfolio banner reference */
+.hero-dot-grid {
+  background-image: radial-gradient(rgba(10, 124, 255, 0.24) 2px, transparent 2px);
+  background-size: 18px 18px;
+}
+
+/* Gentle scroll-reveal fade-up */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Animated decorative lines inside the royal-blue stats card */
+.stat-line-fill {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stat-line-fill.is-visible {
+  transform: scaleX(1);
+}
+
+/* Subtle scrollbar hiding for mobile reel carousel */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom blue-and-white range sliders for Featured Reels control bar */
+.reel-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.reel-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 9999px;
+  background: #1d4ed8;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(29, 78, 216, 0.35);
+  transition: transform 0.15s ease;
+}
+
+.reel-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.reel-range::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 9999px;
+  background: #1d4ed8;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(29, 78, 216, 0.35);
+  transition: transform 0.15s ease;
+}
+
+.reel-range:focus-visible {
+  outline: 2px solid #0a7cff;
+  outline-offset: 3px;
+}
+
+/* Subtle float animation for hero badges */
+@keyframes softFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.hero-float-slow {
+  animation: softFloat 5.5s ease-in-out infinite;
+}
+
+.hero-float-delayed {
+  animation: softFloat 6.2s ease-in-out 0.8s infinite;
+}
+
+/* Strictly respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-item,
+  .reveal-item.is-visible,
+  .stat-line-fill,
+  .stat-line-fill.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .hero-float-slow,
+  .hero-float-delayed {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
